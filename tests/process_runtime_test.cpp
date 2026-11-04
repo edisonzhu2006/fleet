@@ -28,7 +28,7 @@ using namespace std::chrono_literals;
 class ProcessRuntimeTest : public ::testing::Test {
  protected:
   void SetUp() override {
-    dir_ = fs::path("/private/tmp/fleet") /
+    dir_ = fs::path("/tmp/fleet") /
            ("rt-" + std::to_string(::getpid()) + "-" +
             ::testing::UnitTest::GetInstance()->current_test_info()->name());
     fs::remove_all(dir_);

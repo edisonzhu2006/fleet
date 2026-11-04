@@ -97,7 +97,7 @@ int main(int argc, char** argv) {
     usage();
     return 2;
   }
-  if (opt.work_dir.empty()) opt.work_dir = "/private/tmp/fleet/" + opt.name;
+  if (opt.work_dir.empty()) opt.work_dir = "/tmp/fleet/" + opt.name;
   // Leftover tracking (m3): ProcessRuntime records task pids under the
   // node's own work dir; DockerRuntime labels containers with the node
   // name. Either way a restarted fleetlet finds what a crashed one left.

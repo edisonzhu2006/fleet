@@ -28,7 +28,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 BIN=${BIN:-$ROOT/build/bin}
 PORT=${PORT:-17171}
 IMAGE=${IMAGE:-busybox:1.36}
-WORK=/private/tmp/fleet/docker_limits
+WORK=/tmp/fleet/docker_limits
 ADDR=127.0.0.1:$PORT
 CPU_WINDOW_S=${CPU_WINDOW_S:-10}
 export ASAN_OPTIONS=${ASAN_OPTIONS:-detect_container_overflow=0}
@@ -40,7 +40,7 @@ median() { sort -n | awk '{a[NR]=$1} END {print a[int((NR+1)/2)]}'; }
 # on `docker version` is a background job plus a watchdog loop.
 docker_ok() {
   command -v docker >/dev/null 2>&1 || { echo "docker CLI not on PATH"; return 1; }
-  docker version --format '{{.Server.Version}}' >/private/tmp/fleet/dl_version 2>&1 &
+  docker version --format '{{.Server.Version}}' >/tmp/fleet/dl_version 2>&1 &
   local p=$!
   for _ in $(seq 50); do kill -0 "$p" 2>/dev/null || break; sleep 0.1; done
   if kill -0 "$p" 2>/dev/null; then
@@ -48,9 +48,9 @@ docker_ok() {
     echo "docker version timed out (is the Docker VM running?)"
     return 1
   fi
-  wait "$p" || { cat /private/tmp/fleet/dl_version; return 1; }
+  wait "$p" || { cat /tmp/fleet/dl_version; return 1; }
 }
-mkdir -p /private/tmp/fleet
+mkdir -p /tmp/fleet
 if ! why=$(docker_ok); then
   echo "SKIP: Docker is not available ($why)."
   echo "Install Docker Desktop or OrbStack, start it, and rerun bench/docker_limits.sh."
@@ -88,7 +88,7 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 echo "== machine: $(sysctl -n machdep.cpu.brand_string 2>/dev/null || uname -m), load: $(uptime | sed 's/.*load averages*: //')"
-echo "== docker: server $(cat /private/tmp/fleet/dl_version), $(docker info --format '{{.OperatingSystem}}, kernel {{.KernelVersion}}, {{.NCPU}} CPUs, {{.MemTotal}} bytes, cgroup v{{.CgroupVersion}}' 2>/dev/null)"
+echo "== docker: server $(cat /tmp/fleet/dl_version), $(docker info --format '{{.OperatingSystem}}, kernel {{.KernelVersion}}, {{.NCPU}} CPUs, {{.MemTotal}} bytes, cgroup v{{.CgroupVersion}}' 2>/dev/null)"
 if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
   echo "== pulling $IMAGE"
   docker pull "$IMAGE"

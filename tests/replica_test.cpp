@@ -74,7 +74,7 @@ bool eventually(const std::function<bool()>& pred, std::chrono::milliseconds lim
 class ReplicaTest : public ::testing::Test {
  protected:
   void SetUp() override {
-    root_ = fs::path("/private/tmp/fleet") /
+    root_ = fs::path("/tmp/fleet") /
             ("rp-" + std::to_string(::getpid()) + "-" +
              ::testing::UnitTest::GetInstance()->current_test_info()->name());
     fs::remove_all(root_);

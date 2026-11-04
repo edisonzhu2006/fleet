@@ -2,7 +2,7 @@
 // Helpers shared by the m4 durability tests (wal_test.cpp,
 // recovery_test.cpp, master_restart_test.cpp): replay a record list into
 // a fresh MasterState, compare two states through their snapshots, and a
-// per-test scratch directory under /private/tmp/fleet.
+// per-test scratch directory under /tmp/fleet.
 
 #include <gtest/gtest.h>
 
@@ -23,7 +23,7 @@ namespace fleet::testing {
 // A fresh directory for this test, removed first if a previous run left it.
 inline std::filesystem::path scratch_dir(const std::string& tag) {
   const auto* info = ::testing::UnitTest::GetInstance()->current_test_info();
-  std::filesystem::path p = std::filesystem::path("/private/tmp/fleet") /
+  std::filesystem::path p = std::filesystem::path("/tmp/fleet") /
                             (tag + "-" + std::to_string(::getpid()) + "-" +
                              info->test_suite_name() + "." + info->name());
   std::filesystem::remove_all(p);

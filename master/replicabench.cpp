@@ -121,7 +121,7 @@ int main(int argc, char** argv) {
       return 2;
     }
   }
-  const fs::path dir = fs::path("/private/tmp/fleet/replicabench") / std::to_string(::getpid());
+  const fs::path dir = fs::path("/tmp/fleet/replicabench") / std::to_string(::getpid());
   fs::remove_all(dir);
   const char* mode = sync == SyncMode::kFull ? "full (F_FULLFSYNC)" : sync == SyncMode::kFsync ? "fsync" : "none";
   std::printf("replicabench: %d sequential calls of each kind, sync %s\n", n, mode);

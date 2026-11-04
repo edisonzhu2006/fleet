@@ -185,7 +185,7 @@ esac
 class FakeDockerTest : public ::testing::Test {
  protected:
   void SetUp() override {
-    dir_ = fs::path("/private/tmp/fleet") /
+    dir_ = fs::path("/tmp/fleet") /
            ("dk-" + std::to_string(::getpid()) + "-" +
             ::testing::UnitTest::GetInstance()->current_test_info()->name());
     fs::remove_all(dir_);
@@ -632,7 +632,7 @@ class RealDockerTest : public ::testing::Test {
     if (!img->result().ok()) {
       GTEST_SKIP() << kImage << " not pulled; run `docker pull " << kImage << "`";
     }
-    dir_ = fs::path("/private/tmp/fleet") /
+    dir_ = fs::path("/tmp/fleet") /
            ("rd-" + std::to_string(::getpid()) + "-" +
             ::testing::UnitTest::GetInstance()->current_test_info()->name());
     fs::create_directories(dir_);

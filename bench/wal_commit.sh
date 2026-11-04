@@ -15,6 +15,6 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 BIN=${BIN:-$ROOT/build/bin}
 echo "== machine: $(sysctl -n machdep.cpu.brand_string 2>/dev/null || uname -m), load: $(uptime | sed 's/.*load averages*: //')"
-dev=$(df /private/tmp | tail -1 | awk '{print $1}')
-echo "== /private/tmp is on: $(mount | grep "^$dev " | sed 's/^[^(]*//' || echo unknown)"
-"$BIN/walbench" /private/tmp/fleet/walbench
+dev=$(df /tmp | tail -1 | awk '{print $1}')
+echo "== /tmp is on: $(mount | grep "^$dev " | sed 's/^[^(]*//' || echo unknown)"
+"$BIN/walbench" /tmp/fleet/walbench

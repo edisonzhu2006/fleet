@@ -410,7 +410,9 @@ TEST(Snapshot, TakenAutomaticallyEveryNRecords) {
                                      records.begin() + static_cast<long>(std::min(i + 4, records.size())));
     ASSERT_TRUE(st->append(batch, &err)) << err;
     ASSERT_TRUE(apply_all(s, batch).empty());
-    if (st->snapshot_due()) ASSERT_TRUE(st->write_snapshot(s, &err)) << err;
+    if (st->snapshot_due()) {
+      ASSERT_TRUE(st->write_snapshot(s, &err)) << err;
+    }
   }
   EXPECT_EQ(st->stats().snapshots, records.size() / 12);  // every 12 records (3 batches)
   st.reset();

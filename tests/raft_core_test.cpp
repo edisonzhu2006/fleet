@@ -92,7 +92,8 @@ TEST(RaftCore, SingleServerElectsItselfAndCommitsAtOnce) {
   EXPECT_EQ(r.entries.size(), 2u);
   EXPECT_EQ(r.committed.size(), 2u);
   EXPECT_EQ(c.commit_index(), 3u);
-  EXPECT_EQ(c.start_read_round(303), c.confirmed_round());  // a majority of one
+  const uint64_t round = c.start_read_round(303);
+  EXPECT_EQ(c.confirmed_round(), round);  // a majority of one
 }
 
 TEST(RaftCore, ElectionTimeoutStartsAnElectionThatIsPersistedBeforeVotesGoOut) {

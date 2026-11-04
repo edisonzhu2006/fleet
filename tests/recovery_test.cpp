@@ -226,7 +226,9 @@ ReplayCounts run_replay(uint64_t seed, int ops) {
       std::string err;
       auto back = MasterState::from_snapshot(snap, &err);
       EXPECT_TRUE(back) << err;
-      if (back) EXPECT_EQ(state_diff(*back, follower), "");
+      if (back) {
+        EXPECT_EQ(state_diff(*back, follower), "");
+      }
     }
     ++c.ops;
   }

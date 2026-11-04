@@ -99,7 +99,7 @@ std::unique_ptr<Storage> open_fresh(const fs::path& dir, StorageOptions o) {
 }  // namespace
 
 int main(int argc, char** argv) {
-  const fs::path root = argc > 1 ? argv[1] : "/private/tmp/fleet/walbench";
+  const fs::path root = argc > 1 ? argv[1] : "/tmp/fleet/walbench";
   fs::create_directories(root);
 
   // 1. Sync latency for one ~40-byte record.

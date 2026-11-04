@@ -43,7 +43,7 @@ void write_bytes(const fs::path& p, const std::string& bytes) {
 class RaftStorageTest : public ::testing::Test {
  protected:
   void SetUp() override {
-    dir_ = fs::path("/private/tmp/fleet") /
+    dir_ = fs::path("/tmp/fleet") /
            ("rs-" + std::to_string(::getpid()) + "-" +
             ::testing::UnitTest::GetInstance()->current_test_info()->name());
     fs::remove_all(dir_);

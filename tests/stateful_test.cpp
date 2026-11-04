@@ -2,7 +2,7 @@
 // resume decision (fresh vs resume, from what the checkpoint directory
 // holds) and the attempt fence (a file beside the checkpoint directory that
 // records the newest (task, attempt) started on it, so an older attempt is
-// refused). Real files under /private/tmp/fleet, no network.
+// refused). Real files under /tmp/fleet, no network.
 
 #include <gtest/gtest.h>
 
@@ -27,7 +27,7 @@ namespace fs = std::filesystem;
 class StatefulDir : public ::testing::Test {
  protected:
   void SetUp() override {
-    root_ = fs::path("/private/tmp/fleet") /
+    root_ = fs::path("/tmp/fleet") /
             ("stateful-" + std::to_string(::getpid()) + "-" +
              ::testing::UnitTest::GetInstance()->current_test_info()->name());
     fs::remove_all(root_);

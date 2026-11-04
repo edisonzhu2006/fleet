@@ -77,7 +77,7 @@ TEST(Subprocess, TimeoutKillsTheCommand) {
 
 TEST(Subprocess, RedirectsOutputToAFile) {
   const std::filesystem::path dir =
-      "/private/tmp/fleet/sp-" + std::to_string(::getpid());
+      "/tmp/fleet/sp-" + std::to_string(::getpid());
   std::filesystem::create_directories(dir);
   const auto file = dir / "out.log";
   const int fd = ::open(file.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);

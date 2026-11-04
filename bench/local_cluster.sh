@@ -18,7 +18,7 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 BIN=${BIN:-$ROOT/build/bin}
 PORT=${PORT:-17170}
-WORK=/private/tmp/fleet/local_cluster
+WORK=/tmp/fleet/local_cluster
 # Every task command carries this marker as its $0, so leftovers can be
 # found with pgrep after teardown.
 MARK=fleet_lc_$$

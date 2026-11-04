@@ -50,7 +50,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 BIN=${BIN:-$ROOT/build/bin}
 PORT=${PORT:-17501}
 TRIALS=${TRIALS:-20}
-WORK=/private/tmp/fleet/leader_failover
+WORK=/tmp/fleet/leader_failover
 MARK=fleet_lf_$$
 IDS=(1 2 3)
 ADDR=(); PEERS=""

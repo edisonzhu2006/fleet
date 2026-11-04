@@ -96,7 +96,7 @@ Or by hand:
 To keep the master's state across restarts, give it a state directory:
 
 ```
-./build/bin/fleetmaster --listen 127.0.0.1:7070 --state-dir /private/tmp/fleet/state &
+./build/bin/fleetmaster --listen 127.0.0.1:7070 --state-dir /tmp/fleet/state &
 ```
 
 It writes `wal` (the log) and `snapshot` there, and on start rebuilds its
@@ -117,7 +117,7 @@ snapshot), and agents and fleetctl given every address:
 ```
 P=1=127.0.0.1:7071,2=127.0.0.1:7072,3=127.0.0.1:7073
 M=127.0.0.1:7071,127.0.0.1:7072,127.0.0.1:7073
-for i in 1 2 3; do ./build/bin/fleetmaster --id $i --peers $P --state-dir /private/tmp/fleet/r$i & done
+for i in 1 2 3; do ./build/bin/fleetmaster --id $i --peers $P --state-dir /tmp/fleet/r$i & done
 ./build/bin/fleetlet --master $M --name n1 --cpu 4000 --mem 4096 &
 ./build/bin/fleetctl --master $M status     # each replica's role, term, commit and applied index
 ./build/bin/fleetctl --master $M submit --job hello --cpu 500 --mem 64 -- /bin/sh -c 'sleep 5'
@@ -141,7 +141,7 @@ Failure handling is set on the master: `--heartbeat-ms 500 --suspect-after 3
 waiting out its backoff as `backoff Ns` with its restart count.
 
 CPU is in milli-CPU (1000 = one core), memory in MB. Task logs go to
-`/private/tmp/fleet/<node>/<job>.t<task>.a<attempt>.log`.
+`/tmp/fleet/<node>/<job>.t<task>.a<attempt>.log`.
 
 ## Run stateful jobs (m5)
 

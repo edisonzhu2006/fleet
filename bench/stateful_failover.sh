@@ -5,7 +5,7 @@
 # Setup, once:
 #   - adstack's gen writes a 2M-event input (fixed seed), and adstack's
 #     batch oracle computes the ground truth once (cached by seed in
-#     /private/tmp/fleet-m5/stateful_input);
+#     /tmp/fleet-m5/stateful_input);
 #   - 3 fleetmaster replicas (Raft, m4b) and 3 fleetlets (ProcessRuntime,
 #     4 cores and 4 GB each), every agent writing an event log of each
 #     task instance's start and exit.
@@ -48,7 +48,7 @@
 #
 # Usage: bench/stateful_failover.sh | tee bench/results/stateful_failover.txt
 #        ROUNDS=2 BIN=build-asan/bin PORT=17721 bench/stateful_failover.sh
-# Work files in $WORK (default /private/tmp/fleet-m5/stateful_failover).
+# Work files in $WORK (default /tmp/fleet-m5/stateful_failover).
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -60,8 +60,8 @@ ROUNDS=${ROUNDS:-10}
 EVENTS=${EVENTS:-2000000}
 SEED=${SEED:-7}
 EPS=${EPS:-150000}
-WORK=${WORK:-/private/tmp/fleet-m5/stateful_failover}
-INPUT=${INPUT:-/private/tmp/fleet-m5/stateful_input}
+WORK=${WORK:-/tmp/fleet-m5/stateful_failover}
+INPUT=${INPUT:-/tmp/fleet-m5/stateful_input}
 SHARED=$WORK/shared   # "shared storage": every node sees the same path
 IDS=(1 2 3)
 NODES=(n1 n2 n3)
