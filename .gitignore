@@ -5,3 +5,6 @@ compile_commands.json
 .DS_Store
 *.wal
 *.snap
+docs/PLAN.md
+docs/EXPLAINER.md
+docs/PROJECT_WRITEUP.md

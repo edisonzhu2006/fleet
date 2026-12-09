@@ -5,7 +5,8 @@
 ![gRPC](https://img.shields.io/badge/gRPC-Protobuf-4285F4)
 ![Raft](https://img.shields.io/badge/consensus-Raft-orange)
 
-**A cluster scheduler in C++20 that runs stateful jobs.** A replicated control
+A cluster scheduler in C++20 that runs stateful jobs, built from scratch as a
+side project to learn how distributed systems handle failure. A replicated control
 plane places tasks on nodes by CPU and memory, preempts lower-priority work,
 and when a node dies reschedules its tasks elsewhere, resuming streaming jobs
 from their last checkpoint.
@@ -214,5 +215,4 @@ bench/docker_limits.sh      # memory, CPU and start-latency checks; skips withou
 ## Status
 
 Milestones m1 to m5 are done; m6 (scale and benchmarks) is next. Every
-decision, its alternatives and its measurements are in [NOTES.md](NOTES.md);
-the plan is in [docs/PLAN.md](docs/PLAN.md).
+decision, its alternatives and its measurements are in [NOTES.md](NOTES.md).
