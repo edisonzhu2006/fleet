@@ -9,8 +9,7 @@ question, names the alternative, the cost, and how it was verified.
 2026-10-24).** First built as a single master with a write-ahead log (m4),
 then replicated across 3 replicas with Raft (m4b). A single master survives
 a process crash but not losing its machine or disk; replication with a
-majority quorum survives any one replica failing, which is why replicated masters
-runs 5 Paxos replicas. Writing Raft here instead of storing state in etcd
+majority quorum survives any one replica failing. Writing Raft here instead of storing state in etcd
 keeps the scheduler's state machine and its replicated log in one process
 (no extra network hop per decision) and makes the consensus layer
 something to explain rather than a black box. Cost: Raft is easy to get
@@ -24,8 +23,7 @@ is for: typed request/response between services, deadlines on every call
 (a heartbeat that cannot reach the master must fail fast, not hang),
 schema evolution through Protobuf field numbers when master and agents run
 different versions during a rollout, and generated clients so the CLI and
-tests share one definition. It is also the stack many infrastructure components
-use. Cost: a heavy build dependency (gRPC, Protobuf, Abseil); on this Mac it
+tests share one definition. Cost: a heavy build dependency (gRPC, Protobuf, Abseil); on this Mac it
 comes prebuilt from anaconda, found with `find_package(gRPC CONFIG)`.
 
 **Docker as the task runtime.** macOS has no cgroups, so a plain
@@ -1588,9 +1586,8 @@ same one).
 ## 2026-10-25: m4b, Raft-replicated control plane
 
 **Problem.** m4's master survives its own crash (write-ahead log plus
-snapshot) but not losing its machine or disk. Production masters run replicas
-that agree through Paxos so losing one changes nothing; fleet needed the
-same property.
+snapshot) but not losing its machine or disk. Replicas that agree on
+every change make losing one change nothing; fleet needed that property.
 
 **Decision: 3 fleetmaster replicas agreeing through Raft, implemented
 here (`raft/`), with the m4 WAL records as the Raft log commands.**
@@ -1623,8 +1620,8 @@ seed, which is how etcd's raft library is built for the same reason. The
 gRPC transport and the disk storage are thin layers around it.
 
 **Why 3 replicas and not 5.** A majority of 3 tolerates 1 failure; a
-majority of 5 tolerates 2. 5 matters at a scale where
-two simultaneous failures are routine. 3 is enough to demonstrate and
+majority of 5 tolerates 2, which matters at a scale where two
+simultaneous failures are routine. 3 is enough to demonstrate and
 test every behavior, at lower cost per write.
 
 **Ordering rules carried over from m4, now replicated.** A reply to an
