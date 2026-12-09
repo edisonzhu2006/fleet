@@ -3,7 +3,7 @@
 //
 // WHY THIS EXISTS. When a task's process exits on its own, the master has
 // to decide whether that was the end of it. Three policies, as in
-// Kubernetes' restartPolicy :
+// Kubernetes' restartPolicy:
 //   never       any exit is final (batch work that must not rerun)
 //   on-failure  rerun unless it exited 0 (batch work that should finish)
 //   always      rerun on any exit (a service that should always be up)

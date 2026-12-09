@@ -7,8 +7,7 @@
 //
 // WHY THIS EXISTS. m4's master survives its own crash, but not losing its
 // machine or disk. With 3 replicas that agree on every change through
-// Raft, losing any one loses nothing, the way replicated masters run 3 or 5
-// Paxos-replicated replicas. The m4 pieces carry over unchanged:
+// Raft, losing any one loses nothing. The m4 pieces carry over unchanged:
 // MasterCore still decides and turns each decision into a v1::WalRecord,
 // and MasterState::apply is still the one deterministic function that
 // changes durable state. What changed is where a record goes: into the

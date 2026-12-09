@@ -184,8 +184,8 @@ struct Task {
   TaskState state = TaskState::kPending;
   std::optional<NodeId> node;  // set exactly when state == kRunning
   // How many times this task was evicted by preemption. Not needed for
-  // correctness; the simulator reports it, as a signal that
-  // tell users their batch work is being churned.
+  // correctness; the simulator reports it, as a signal
+  // that batch work is being churned.
   uint32_t preempted_count = 0;
 };
 
