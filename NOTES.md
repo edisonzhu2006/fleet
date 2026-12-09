@@ -10,9 +10,9 @@ question, names the alternative, the cost, and how it was verified.
 then replicated across 3 replicas with Raft (m4b). A single master survives
 a process crash but not losing its machine or disk; replication with a
 majority quorum survives any one replica failing. Writing Raft here
-instead of storing state in etcd keeps the scheduler's state machine and its replicated log in one process
-(no extra network hop per decision) and makes the consensus layer
-something to explain rather than a black box. Cost: Raft is easy to get
+instead of storing state in etcd keeps the scheduler's state machine and
+its replicated log in one process (no extra network hop per decision) and
+keeps the consensus layer from being a black box. Cost: Raft is easy to get
 subtly wrong, so m4b carries the heaviest test burden (election safety,
 log matching, a partition test for split brain).
 
@@ -34,7 +34,7 @@ kubelet does with containers. A ProcessRuntime with the same interface stays for
 and CI runners without Docker. Cost: container start latency (measured in
 m2b) and a dependency on the Docker daemon being up.
 
-**Stateful jobs as the differentiator.** Rescheduling a stateless task is
+**Stateful jobs as the focus.** Rescheduling a stateless task is
 "start it again somewhere". Rescheduling a job with state means the new
 copy must pick up from the old one's checkpoint and must never run at the
 same time as the old one (fencing). That is where cluster schedulers get
@@ -1608,7 +1608,7 @@ which is where homegrown Paxos implementations go wrong.
 the same fault tolerance, but every scheduling decision would be a network
 round trip to a separate service, and the consensus layer would be a black
 box. Keeping the replicated log inside the master keeps decisions local
-and makes the algorithm something to explain. Cost: Raft is easy to get
+and the algorithm in view. Cost: Raft is easy to get
 subtly wrong, which is why the testing below is the heaviest in the
 project.
 
